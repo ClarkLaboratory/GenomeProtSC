@@ -348,8 +348,8 @@ rtracklayer::export(combined, combined_annotations_temp_gtf_path, format = "gtf"
 
 # Prepend a comment to the combined annotations GTF file to signify that it comes from GenomeProt(SC)
 combined_annotations_gtf_path <- file.path(output_directory, "combined_annotations.gtf")
-system(paste0("echo '##GenomeProt' > ", combined_annotations_gtf_path))
-system(paste0("cat ", combined_annotations_temp_gtf_path, " >> ", combined_annotations_gtf_path))
+system(paste0("echo '##GenomeProt' > ", shQuote(combined_annotations_gtf_path)))
+system(paste0("cat ", shQuote(combined_annotations_temp_gtf_path), " >> ", shQuote(combined_annotations_gtf_path)))
 file.remove(combined_annotations_temp_gtf_path)
 
 # ------- level of translational evidence TXT ------- #
